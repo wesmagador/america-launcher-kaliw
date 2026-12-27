@@ -37,6 +37,7 @@ public partial class MainWindow
         _config.CustomRunnerNames[profile.Id] = name;
         _configService.Save(_config);
         UpdateOneClickState();
+        RefreshVimpState();
     }
 
     /// <summary>A small window in the launcher's colours with one text box. Null when cancelled.</summary>

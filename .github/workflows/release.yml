@@ -1,9 +1,12 @@
 name: Build & Release
 
 on:
-  push:
-    tags:
-      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v3.6.2)"
+        required: true
+        default: "v3.6.2"
 
 permissions:
   contents: write

@@ -142,14 +142,44 @@ public partial class MainWindow
         if (Path.GetDirectoryName(exeDir) is { } parent) yield return Path.Combine(parent, "mods");
     }
 
-    /// <summary>The runners VI:MP can be installed for: the mod runners with their game exe. Project-Kovak's kovak.exe is
-    /// not one VI:MP knows yet.</summary>
-    private List<(MenyooTarget Target, string Dir)> VimpRunners() =>
-        MenyooWhere((r, dir) => r.Runner.Id != RunnerIds.Kovak && ModsDirFor(r.Runner.Id) != null && File.Exists(Path.Combine(dir, r.ExeName)));
+    /// <summary>The custom runners (such as Kaliw) that have an active executable on disk.</summary>
+    private List<(MenyooTarget Target, string Dir)> CustomVimpRunners()
+    {
+        var found = new List<(MenyooTarget Target, string Dir)>();
+        if (_profiles == null) return found;
+        foreach (var profile in _profiles.Where(p => p.IsCustom))
+        {
+            if (!_config.AddedCustomRunners.Contains(profile.Id, StringComparer.OrdinalIgnoreCase) && RunnerIds.IsCustomSlot(profile.Id))
+                continue;
+            var exe = RunnerService.ExePath(profile);
+            if (string.IsNullOrWhiteSpace(exe) || !exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || !File.Exists(exe))
+                continue;
+            var dir = Path.GetDirectoryName(exe);
+            var exeName = Path.GetFileName(exe);
+            if (string.IsNullOrWhiteSpace(dir) || string.IsNullOrWhiteSpace(exeName))
+                continue;
+            found.Add((new MenyooTarget(new BuiltInRunner(profile.Id, profile.DisplayName), () => dir, exeName), dir));
+        }
+        return found;
+    }
 
-    /// <summary>The runners whose mods folder holds VI:MP's client (vimp.asi).</summary>
+    /// <summary>The runners VI:MP can be installed for: the mod runners with their game exe, plus installed custom runners
+    /// (e.g. Kaliw). Project-Kovak's kovak.exe is not one VI:MP knows yet.</summary>
+    private List<(MenyooTarget Target, string Dir)> VimpRunners()
+    {
+        var rows = MenyooWhere((r, dir) => r.Runner.Id != RunnerIds.Kovak && ModsDirFor(r.Runner.Id) != null && File.Exists(Path.Combine(dir, r.ExeName)));
+        foreach (var custom in CustomVimpRunners())
+        {
+            if (!rows.Any(r => string.Equals(r.Target.Runner.Id, custom.Target.Runner.Id, StringComparison.OrdinalIgnoreCase)))
+                rows.Add(custom);
+        }
+        return rows;
+    }
+
+    /// <summary>The runners whose mods folder holds VI:MP's client (vimp.asi or vimp.dll).</summary>
     private List<(MenyooTarget Target, string Dir)> VimpInstalledRunners() =>
-        VimpRunners().Where(row => VimpModsCandidates(row.Target, row.Dir).Any(m => File.Exists(Path.Combine(m, "vimp.asi")))).ToList();
+        VimpRunners().Where(row => VimpModsCandidates(row.Target, row.Dir).Any(m =>
+            File.Exists(Path.Combine(m, "vimp.asi")) || File.Exists(Path.Combine(m, "vimp.dll")))).ToList();
 
     private static string VimpProgram(MenyooTarget target, string exeDir) => Path.Combine(exeDir, target.ExeName);
 
