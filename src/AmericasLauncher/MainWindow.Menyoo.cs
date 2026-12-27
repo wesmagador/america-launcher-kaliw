@@ -41,7 +41,7 @@ public partial class MainWindow
         new(BuiltInRunners.MiniXs, () => MiniXsService.Dir, "MiniXS.exe"),
         new(BuiltInRunners.Darner, () => _config.DarnerFolder, "darner.exe"),
         new(BuiltInRunners.ReVictory, () => _config.ReVIctoryFolder, "victory.exe"),
-        new(BuiltInRunners.Tequila, () => TequilaService.BinDir, "tequila.exe"),
+        new(BuiltInRunners.Tequila, () => TequilaService.Dir, "tequila.exe"),
     ];
 
     /// <summary>Runners where the given file is present in the runner's folder (the exe folder).</summary>

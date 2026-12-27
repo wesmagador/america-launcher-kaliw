@@ -2177,6 +2177,9 @@ Resolution and the game's graphics settings. ||| Resolució i configuració grà
 Install Release ▾ ||| Instal·la versió ▾
 Choose a release ||| Tria una versió
 Vodka - Nvidia Only ||| Vodka - Només Nvidia
+Only for Nvidia ||| Només per a Nvidia
+Experimental: Native PC renderer ||| Experimental: renderitzador natiu de PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Requereix Vodka Continued 1.1.2 o més nou. HDR, Ray Reconstruction, FSR, XeSS i els mods encara no hi funcionen, i falla en algunes targetes. Es fa una còpia de les partides desades abans d'iniciar-lo.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Menú Trainer i Co-op en línia per als runners de DirectX 12. Instal·la pregunta per a quin runner és.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Afegeix la teva pròpia emissora a la roda de ràdio: música local, YouTube, Plex o Spotify. Instal·la executa l'instal·lador de l'autor per a cada runner triat (VISE també s'instal·la si falta). Elimina conserva la teva música, la configuració i VISE.
@@ -2673,5 +2676,7 @@ Downloading SDL3... ||| S'està baixant SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll és a la carpeta de Darner.
 SDL3 download failed. See the log. ||| No s'ha pogut baixar SDL3. Consulta el registre.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Baixa els fitxers DLSS, FSR i SDL3 que Darner pot fer servir.
+Graphics card ||| Targeta gràfica
+Move Runner folder to another location ||| Mou la carpeta del runner a una altra ubicació
 """;
 }

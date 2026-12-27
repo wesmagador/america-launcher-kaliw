@@ -30,7 +30,7 @@ public partial class MainWindow
         public string? PlayLabel { get; init; }
         public string? ConsoleTip { get; init; }
         public string? InstallToolTip { get; init; }
-        public Func<bool>? CanUninstall { get; init; }
+        public StorageRequest? Uninstall { get; init; }
 
         public RunnerPrimaryAction GetPrimaryAction(bool installed, bool running)
         {
@@ -90,7 +90,7 @@ public partial class MainWindow
         ReleasesUrl: DarnerReleasesUrl)
     {
         Folders = DarnerFolderActions(),
-        CanUninstall = () => OwnsRunnerExecutable(DarnerExe, _config.LauncherInstalledDarnerExe)
+        Uninstall = DarnerRemoval
     };
 
     private PageRunnerActions FoxHoundActions() => new(
@@ -110,7 +110,7 @@ public partial class MainWindow
         Folders = FoxHoundFolderActions(),
         ConsoleTip = "Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more).",
         InstallToolTip = "Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included.",
-        CanUninstall = () => !IsPlayerRunnerPath(FoxHoundRoot)
+        Uninstall = new(RunnerIds.FoxHound, StorageTarget.Installation)
     };
 
     private PageRunnerActions ReVictoryActions() => new(
@@ -130,7 +130,7 @@ public partial class MainWindow
     {
         Folders = ReVictoryFolderActions(),
         InstallToolTip = "Install last downloads the newest victory.exe. Install old lets you pick any release.",
-        CanUninstall = () => OwnsRunnerExecutable(ReVIctoryExe, _config.LauncherInstalledReVIctoryExe)
+        Uninstall = ReVictoryRemoval
     };
 
     private PageRunnerActions MiniXsActions() => new(

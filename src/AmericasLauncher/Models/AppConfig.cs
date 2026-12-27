@@ -182,6 +182,7 @@ public sealed class AppConfig
     /// <summary>Vodka's folder (data and cache). Empty = %LOCALAPPDATA%\larp.</summary>
     public string VodkaRoot { get; set; } = "";
     public string VodkaInstallDir { get; set; } = "";
+    public string VodkaContinuedDir { get; set; } = "";
     public string CustomRunnerGitUrl { get; set; } = "";
     public string OneClickCnfConsole { get; set; } = "";
     public string CnfCommunityPlatform { get; set; } = "Windows-Nvidia";

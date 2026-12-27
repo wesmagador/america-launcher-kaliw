@@ -2122,6 +2122,9 @@ Resolution and the game's graphics settings. ||| 分辨率和游戏的画面设�
 Install Release ▾ ||| 安装发行版 ▾
 Choose a release ||| 选择一个发行版
 Vodka - Nvidia Only ||| Vodka - 仅 Nvidia
+Only for Nvidia ||| 仅限 Nvidia
+Experimental: Native PC renderer ||| 实验性：原生 PC 渲染器
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| 需要 Vodka Continued 1.1.2 或更高版本。HDR、Ray Reconstruction、FSR、XeSS 和模组暂时无法使用，部分显卡会崩溃。启动前会备份存档。
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| 适用于 DirectX 12 运行器的 Trainer 和在线合作菜单。安装时会询问用于哪个运行器。
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| 在电台轮盘中添加你自己的电台：本地音乐、YouTube、Plex 或 Spotify。安装时会为每个所选运行器运行作者提供的安装程序（如果缺少 VISE，也会一并安装）。删除会保留你的音乐、设置和 VISE。
@@ -2683,5 +2686,7 @@ Downloading SDL3... ||| 正在下载 SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll 已在 Darner 文件夹中。
 SDL3 download failed. See the log. ||| SDL3 下载失败。请查看日志。
 Download the DLSS, FSR and SDL3 files Darner can use. ||| 下载 Darner 可使用的 DLSS、FSR 和 SDL3 文件。
+Graphics card ||| 显卡
+Move Runner folder to another location ||| 将运行器文件夹移动到其他位置
 """;
 }

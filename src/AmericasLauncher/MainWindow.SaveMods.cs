@@ -247,7 +247,7 @@ public partial class MainWindow
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return false;
         }
-        if (!ProtectedStoragePath(folder) && DedicatedModsFolder(folder)) return true;
+        if (!_storage.Protects(folder) && DedicatedModsFolder(folder)) return true;
         LocBox.Show("This location cannot be removed by the launcher.\n\n" + folder, "Mods",
             MessageBoxButton.OK, MessageBoxImage.Warning);
         return false;
@@ -264,7 +264,7 @@ public partial class MainWindow
             Environment.GetEnvironmentVariable("VICTORY_DATA_DIR"), Environment.GetEnvironmentVariable("DARNER_DATA_DIR"),
             Environment.GetEnvironmentVariable("LARP_DATA_DIR"), Environment.GetEnvironmentVariable("LARP_MNK_BINDINGS") };
         return ModsFolder.IsDedicated(folder, roots, protectedPaths.Concat(
-                _runnerRegistry.ProfilesWithSourceFolders.Select(RunnerService.SourceDir).Concat(LinkedFolders())));
+                _runnerRegistry.ProfilesWithSourceFolders.Select(RunnerService.SourceDir).Concat(StoragePaths.ProtectedFolders())));
     }
 
     private bool ConfirmClearMods(string folder, string runner)

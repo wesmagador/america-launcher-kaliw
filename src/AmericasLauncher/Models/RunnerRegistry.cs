@@ -36,7 +36,7 @@ internal sealed class RunnerRegistry
     // which page checks it for updates. Both lists open the same CNF panel.
     private static readonly RunnerDefinition[] ListedDefinitions =
     [
-        new(RunnerIds.Vodka, RunnerPage.LaunchGame, [GitHubRelease],
+        new(RunnerIds.Vodka, RunnerPage.OtherRunners, [GitHubRelease],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
             capabilities: VodkaFamilyCapabilities | ProPreset | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
             launchOptions: LaunchOptionFormat.Larp,
@@ -47,7 +47,7 @@ internal sealed class RunnerRegistry
             launchOptions: LaunchOptionFormat.Larp, existingInstallation: new(Executable, "vodka.exe")),
         new(RunnerIds.VodkaContinued, RunnerPage.LaunchGame, [GitHubRelease],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
-            capabilities: VodkaFamilyCapabilities | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
+            capabilities: VodkaFamilyCapabilities | ProPreset | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
             launchOptions: LaunchOptionFormat.Larp, existingInstallation: new(Executable, "vodka-continued.exe")),
         CnfEntry(CnfRunner.Community, RunnerPage.LaunchGame),
         CnfEntry(CnfRunner.Amd, RunnerPage.LaunchGame),
@@ -281,7 +281,7 @@ internal sealed class RunnerRegistry
         AddDefault(new RunnerProfile
         {
             Id = RunnerIds.Tequila, Author = "  by recompdev", IsNew = true, GitUrl = "https://github.com/recompdev/tequila",
-            Notes = "Runs launch.exe from %LocalAppData%\\tequila. Install downloads a Tequila release; Play starts the Game Folder from Settings in Series S or Series X mode."
+            Notes = "Only for Nvidia. Runs tequila.exe from %LocalAppData%\\tequila-n with the Game Folder from Settings. Install downloads tequila-win64.zip from a Tequila release."
         });
         AddDefault(new RunnerProfile
         {

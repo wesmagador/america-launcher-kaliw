@@ -91,6 +91,29 @@ try
         Check(line.Contains("--console series-s"), "The console must be in the runner's command line: " + line);
     var plain = LaunchService.CommandLine(vodka, new RunnerLaunchOptions(), @"C:\Game", @"C:\Game\game.exe", "off", out var noSkip);
     Check(!noSkip && !plain.Contains("--console"), "Console off must leave --console out: " + plain);
+
+    // Play and direct Steam starts share this path. The user may already have introduced game arguments.
+    var continued = new RunnerProfile { Id = "vodka-continued", LaunchArgs = "run \"{gameExe}\" --execute" };
+    string Start(string extra, string mode, out bool skipped) =>
+        LaunchService.CommandLine(continued, new RunnerLaunchOptions { ExtraArgs = extra },
+            @"C:\Game", @"C:\Game\game.exe", mode, out skipped);
+    const string launchPrefix = "run \"C:\\Game\\game.exe\" --execute";
+    var withGame = Start("--stream-budget 3600 -- -arg", "x", out var skipped);
+    Check(!skipped && withGame == launchPrefix + " --stream-budget 3600 --console series-x -- -arg",
+        "The console was sent to the game instead of the runner: " + withGame);
+    var withSkip = Start("-skipToIIS -- -arg -skipToIIS", "s", out skipped);
+    Check(skipped && withSkip == launchPrefix + " --console series-s -- -arg -skipToIIS",
+        "Skip intro must reuse the existing separator and reach the game once: " + withSkip);
+    const string quoted = "--label \"a  -- b -skipToIIS c \\\" -- d\"";
+    var label = Start(quoted + " -- -arg", "s", out skipped);
+    Check(!skipped && label == launchPrefix + " " + quoted + " --console series-s -- -arg",
+        "A quoted value was mistaken for separate arguments: " + label);
+    var ordered = Start("-- -skipToIIS -one \"\" -two -skipToIIS", "off", out skipped);
+    Check(skipped && ordered == launchPrefix + " -- -skipToIIS -one \"\" -two",
+        "Existing game arguments should stay in order: " + ordered);
+    var off = Start("-- -arg", "off", out skipped);
+    Check(!skipped && off == launchPrefix + " -- -arg", "Console off changed the game arguments: " + off);
+
     var merged = LaunchService.MergeOptions(vodka, new RunnerLaunchOptions { ExtraArgs = "-mine" }, "off", true, root.FullName, workDir, out var none);
     Check(none == null && merged.ExtraArgs == "-mine", "GPU off must leave only the player's own options");
 

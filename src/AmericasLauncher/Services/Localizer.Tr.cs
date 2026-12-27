@@ -2184,6 +2184,9 @@ Resolution and the game's graphics settings. ||| Çözünürlük ve oyunun grafi
 Install Release ▾ ||| Sürümü Kur ▾
 Choose a release ||| Bir sürüm seçin
 Vodka - Nvidia Only ||| Vodka - Yalnızca Nvidia
+Only for Nvidia ||| Yalnızca Nvidia
+Experimental: Native PC renderer ||| Deneysel: Yerel PC oluşturucu
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Vodka Continued 1.1.2 veya daha yenisi gerekir. HDR, Ray Reconstruction, FSR, XeSS ve modlar henüz bununla çalışmaz; bazı ekran kartlarında çöker. Başlamadan önce kayıtların yedeklenir.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| DirectX 12 runner'ları için Trainer ve Online Co-Op menüsü. Kur, hangi runner için olduğunu sorar.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Radyo çarkına kendi istasyonunuzu ekler: yerel müzik, YouTube, Plex veya Spotify. Kur, seçilen her runner için yazarın kurucusunu çalıştırır (eksikse VISE de kurulur). Sil, müziğinizi, ayarlarınızı ve VISE'yi korur.
@@ -2680,5 +2683,7 @@ Downloading SDL3... ||| SDL3 indiriliyor...
 SDL3.dll is in the Darner folder. ||| SDL3.dll Darner klasöründe.
 SDL3 download failed. See the log. ||| SDL3 indirilemedi. Günlüğe bakın.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Darner'ın kullanabileceği DLSS, FSR ve SDL3 dosyalarını indirin.
+Graphics card ||| Ekran kartı
+Move Runner folder to another location ||| Runner klasörünü başka bir konuma taşı
 """;
 }

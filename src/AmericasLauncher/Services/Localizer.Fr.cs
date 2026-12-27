@@ -2350,6 +2350,9 @@ Delete Achievements.dll from: {0}? Other mods are not touched. Your progress and
 Could not read the SumoNoir Achievements releases: {0} ||| Impossible de lire les versions de SumoNoir Achievements : {0}
 Could not install SumoNoir Achievements: {0} ||| Impossible d'installer SumoNoir Achievements : {0}
 Vodka - Nvidia Only ||| Vodka - Nvidia uniquement
+Only for Nvidia ||| Uniquement pour Nvidia
+Experimental: Native PC renderer ||| Expérimental : moteur de rendu PC natif
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Nécessite Vodka Continued 1.1.2 ou plus récent. HDR, Ray Reconstruction, FSR, XeSS et les mods ne fonctionnent pas encore avec lui, et il plante sur certaines cartes. Vos sauvegardes sont copiées avant son démarrage.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Menu Trainer et Co-op en ligne pour les runners DirectX 12. L'installation demande pour quel runner il est destiné.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Ajoute votre propre station à la roue radio : musique locale, YouTube, Plex ou Spotify. L'installation lance l'installateur de l'auteur pour chaque runner choisi (VISE est aussi installé s'il manque). La suppression conserve votre musique, vos paramètres et VISE.
@@ -2692,5 +2695,7 @@ Downloading SDL3... ||| Téléchargement de SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll est dans le dossier de Darner.
 SDL3 download failed. See the log. ||| Échec du téléchargement de SDL3. Consultez le journal.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Télécharge les fichiers DLSS, FSR et SDL3 que Darner peut utiliser.
+Graphics card ||| Carte graphique
+Move Runner folder to another location ||| Déplacer le dossier du runner vers un autre emplacement
 """;
 }

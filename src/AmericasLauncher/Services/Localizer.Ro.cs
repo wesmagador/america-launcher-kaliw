@@ -2170,6 +2170,9 @@ Resolution and the game's graphics settings. ||| Rezoluția și setările grafic
 Install Release ▾ ||| Instalează versiunea ▾
 Choose a release ||| Alege o versiune
 Vodka - Nvidia Only ||| Vodka - Doar Nvidia
+Only for Nvidia ||| Numai pentru Nvidia
+Experimental: Native PC renderer ||| Experimental: randare nativă PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Necesită Vodka Continued 1.1.2 sau mai nou. HDR, Ray Reconstruction, FSR, XeSS și modurile nu funcționează încă, iar pe unele plăci se blochează. Salvările sunt copiate înainte de pornire.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Meniu Trainer și Co-Op online pentru runner-ele DirectX 12. Instalarea întreabă pentru ce runner este.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Adaugă propria ta stație la roata radio: muzică locală, YouTube, Plex sau Spotify. Instalarea rulează programul autorului pentru fiecare runner ales (VISE se instalează și el dacă lipsește). Ștergerea păstrează muzica, setările și VISE.
@@ -2672,5 +2675,7 @@ Downloading SDL3... ||| Se descarcă SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll se află în folderul Darner.
 SDL3 download failed. See the log. ||| Descărcarea SDL3 a eșuat. Vezi jurnalul.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Descarcă fișierele DLSS, FSR și SDL3 pe care Darner le poate folosi.
+Graphics card ||| Placă grafică
+Move Runner folder to another location ||| Mută folderul runnerului în altă locație
 """;
 }

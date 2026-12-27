@@ -1144,6 +1144,15 @@
                                             </TextBlock.Style>
                                         </TextBlock>
 
+                                        <!-- VIctory - Bogdy only: which graphics card's package it installs and plays -->
+                                        <StackPanel x:Name="BogdyGpuPanel" Visibility="Collapsed" Margin="0,8,0,0">
+                                            <TextBlock Text="Graphics card" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.BodyMuted}" Margin="0,0,0,6"/>
+                                            <ComboBox x:Name="BogdyGpuBox" Style="{StaticResource ModernComboBox}" Width="200" HorizontalAlignment="Left"
+                                                      AutomationProperties.Name="Graphics card" SelectionChanged="BogdyGpu_Changed">
+                                                <ComboBoxItem Content="AMD"/>
+                                                <ComboBoxItem Content="Nvidia"/>
+                                            </ComboBox>
+                                        </StackPanel>
                                         <!-- Vodka only: the console and resolution it starts with -->
                                         <Grid x:Name="VodkaConsolePanel" Visibility="Collapsed" Margin="0,8,0,0">
                                             <Grid.ColumnDefinitions>
@@ -1171,7 +1180,7 @@
                                                                 Content="Series X" FontWeight="SemiBold" Cursor="Hand" Click="VodkaConsole_Click"/>
                                                     </Grid>
                                                 </Grid>
-                                                <!-- VODKA only: Series S / Series X / PS5 Pro. PS5 Pro starts as Series X with the PS5 Pro settings. -->
+                                                <!-- VODKA and Vodka Continued: Series S / Series X / PS5 Pro. PS5 Pro starts as Series X with the PS5 Pro settings. -->
                                                 <Grid x:Name="VodkaConsoleSwitch3" Width="240" Height="44" HorizontalAlignment="Left" Visibility="Collapsed">
                                                     <Border CornerRadius="22" Background="{DynamicResource Surface.Input}" BorderBrush="{DynamicResource Border.Input}" BorderThickness="1"/>
                                                     <Border CornerRadius="18" Width="76" Height="36" Margin="3,0,0,0" HorizontalAlignment="Left" Background="{DynamicResource Accent.Red}" IsHitTestVisible="False">
@@ -1286,8 +1295,8 @@
                                             <!-- Tequila only: full-width spacers start a new line on the card (MainWindow.Tequila.cs) -->
                                             <Border x:Name="TequilaBreakA" Height="0" Visibility="Collapsed" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=WrapPanel}}"/>
                                             <StackPanel x:Name="TequilaToolRow" Orientation="Horizontal" Visibility="Collapsed">
-                                                <Button x:Name="TequilaGameSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Game Settings" Margin="0,0,10,8" Visibility="Collapsed" ToolTip="The game settings of GameSetup: upscaler, frame generation, memory limits and more." Click="TequilaGameSettings_Click"/>
-                                                <Button x:Name="TequilaRuntimeButton" Style="{StaticResource DockButton}" Tag="&#xE70F;" Content="Runtime" Margin="0,0,10,8" Visibility="Collapsed" ToolTip="Download the Tequila runtime files into runner\bin." Click="TequilaRuntime_Click"/>
+                                                <Button x:Name="TequilaGameSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Game Settings" Margin="0,0,10,8" Visibility="Collapsed" ToolTip="Start options and graphics settings of Tequila." Click="TequilaGameSettings_Click"/>
+                                                <Button x:Name="TequilaRuntimeButton" Style="{StaticResource DockButton}" Tag="&#xE70F;" Content="Runtime" Margin="0,0,10,8" Visibility="Collapsed" ToolTip="Download the Tequila runtime files with the script that comes with Tequila." Click="TequilaRuntime_Click"/>
                                             </StackPanel>
                                             <Border x:Name="TequilaBreakB" Height="0" Visibility="Collapsed" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=WrapPanel}}"/>
                                             <Button x:Name="RuntimeButton" Style="{StaticResource DockButton}" Tag="&#xE70F;" Content="Runtime" Margin="0,0,10,8"
@@ -4820,6 +4829,8 @@
                                                                     Content="Delete"
                                                                     Padding="12,8"
                                                                     IsEnabled="{Binding CanDelete}"
+                                                                    ToolTipService.ShowOnDisabled="True"
+                                                                    ToolTip="{Binding DeleteTip}"
                                                                     Tag="{Binding}"
                                                                     Click="DeleteRunner_Click"/>
                                                         </Grid>

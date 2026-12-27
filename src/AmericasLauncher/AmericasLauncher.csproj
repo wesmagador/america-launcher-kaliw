@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="RunnerStorageChecks" />
     <InternalsVisibleTo Include="RunnerListChecks" />
     <InternalsVisibleTo Include="RunnerLogChecks" />
     <InternalsVisibleTo Include="CustomOrigin" />

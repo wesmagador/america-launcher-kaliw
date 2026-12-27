@@ -155,6 +155,30 @@ internal static class RunnerUpdateChecks
             packages[0].Parts.Count != 2 || !packages[0].Parts[0].Name.EndsWith(".001"))
             throw new Exception("Bogdy must offer only AMD packages, newest first, with the matching parts in order.");
 
+        // The Nvidia choice must never pick up an AMD package or the launcher's Nvidia catalog.
+        const string nvidiaFeed = """
+            [
+              {"tag_name":"engine-catalog-nvidia","assets":[{"name":"catalog.zip"}]},
+              {"tag_name":"v3.2.0","assets":[{"name":"amd.zip"}]},
+              {"tag_name":"v1.0.2-nvidia","assets":[{"name":"engine.zip.002"},{"name":"source.tar.gz"},{"name":"engine.zip.001"}]}
+            ]
+            """;
+        var nvidia = BogdyPackage.NvidiaReleases(nvidiaFeed);
+        if (nvidia.Count != 1 || nvidia[0].Tag != "v1.0.2-nvidia" || nvidia[0].Parts.Count != 2 || !nvidia[0].Parts[0].Name.EndsWith(".001"))
+            throw new Exception("Bogdy on Nvidia must offer only the -nvidia packages, with the parts in order.");
+
+        // A wrong match would start the game as the other console.
+        var console = BogdyNvidiaSettings.Catalogue(
+            ["not json", """{"event":"setting","key":"console_request","choices":["auto","series_s","series_x"]}"""]).Single();
+        if (BogdyNvidiaSettings.ConsoleChoice(console, seriesX: false) != "series_s" ||
+            BogdyNvidiaSettings.ConsoleChoice(console, seriesX: true) != "series_x")
+            throw new Exception("Bogdy on Nvidia picked the wrong console.");
+
+        // Moving a runner folder must not rewrite a neighbour whose name only starts the same way.
+        if (FolderRelocation.Rewrite(@"c:\a\vodka-continued\dlss;c:\a\vodka-continued-old", @"C:\a\vodka-continued", @"D:\v") !=
+            @"D:\v\dlss;c:\a\vodka-continued-old")
+            throw new Exception("A moved folder rewrote the wrong saved paths.");
+
         var update = new RunnerService.BogdyUpdate(true, "v1", "v2");
         if (update.Status != UpdateStatus.UpdateAvailable ||
             (update with { InstalledTag = "V2" }).Status != UpdateStatus.UpToDate ||

@@ -89,6 +89,7 @@ public partial class MainWindow
         CoroqGameSettingsButton.Visibility = profile?.Definition.Id == RunnerIds.Coroq ? Visibility.Visible : Visibility.Collapsed;
         VodkaGameSettingsButton.Visibility = IsBogdy(profile) || profile?.Definition.Id == RunnerIds.Coroq ? Visibility.Collapsed : Visibility.Visible;   // VIctory - Bogdy has its own, on its action dock
         ApplyConsolePicker(profile);
+        ApplyBogdyGpu(profile);
         UpdateRuntimeButtonColor(profile);
         RuntimeButton.Visibility = profile?.Supports(RunnerCapability.DirectRuntime) == true
             ? Visibility.Visible : Visibility.Collapsed;

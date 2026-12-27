@@ -234,7 +234,6 @@ public partial class MainWindow
     }
 
     private static bool IsMiniXs(RunnerProfile? profile) => profile?.Definition.Id == RunnerIds.MiniXs;
-    private static bool IsCoroq(RunnerProfile? profile) => profile?.Definition.Id == RunnerIds.Coroq;
     private static bool IsFoxHound(RunnerProfile? profile) => profile?.Definition.Id == RunnerIds.FoxHound;
     private static bool IsReVIctory(RunnerProfile? profile) => profile?.Definition.Id == RunnerIds.ReVictory;
 
@@ -401,7 +400,7 @@ public partial class MainWindow
         InstallButton.ToolTip = actions.InstallToolTip;
         InstallButton.Visibility = installed && !isDarner ? Visibility.Visible : Visibility.Collapsed;   // not installed: the primary button installs
         InstallButton.IsEnabled = idle;
-        var canUninstall = actions.CanUninstall?.Invoke() == true;
+        var canUninstall = actions.Uninstall is { } removal && _storage.CanRemoveFromCard(removal);
         UninstallButton.Visibility = installed && canUninstall && RunnerService.LinkedExe(profile) == null
             ? Visibility.Visible : Visibility.Collapsed;
         UninstallButton.IsEnabled = idle;
@@ -437,7 +436,7 @@ public partial class MainWindow
 
     private void ApplySourceUninstallButton()
     {
-        UninstallButton.Visibility = SelectedProfile is { } profile && _runners.IsInstalled(profile) && HasRemovableBuild(profile)
+        UninstallButton.Visibility = SelectedProfile is { } profile && _runners.IsInstalled(profile) && _storage.CanRemoveBuild(profile)
             ? Visibility.Visible : Visibility.Collapsed;
         UninstallButton.IsEnabled = !RunnerOperationInProgress;
     }
