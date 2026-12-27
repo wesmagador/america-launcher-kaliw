@@ -43,17 +43,8 @@ public sealed class LauncherUpdateService
     }
 
     private const string Repo = "wesmagador/america-launcher-kaliw";
-    private const string LatestReleaseApi = $"https://api.github.com/repos/{Repo}/releases/latest";
-
-    /// <summary>
-    /// The web page redirects to /releases/tag/&lt;tag&gt; of the newest release. github.com pages are not counted
-    /// against the API's rate limit (60 requests an hour per IP without a token), so this is the fallback when the
-    /// API answers 403/429.
-    /// </summary>
-    private const string LatestReleasePage = $"https://github.com/{Repo}/releases/latest";
-
-    /// <summary>Mirror of the same repository, used when GitHub cannot be reached or the repository is unavailable (451).</summary>
-    private const string MirrorLatestReleaseApi = LatestReleaseApi;
+    private const string OfficialRepo = "isaac-btw/AmericasLauncher";
+    private const string OfficialMirrorLatestReleaseApi = "https://git.gtahub.st/api/v1/repos/github/isaac-btw--AmericasLauncher/releases/latest";
 
     private const string ExeName = "AmericasLauncher.exe";
     private const string OldSuffix = ".update-old";
@@ -113,15 +104,56 @@ public sealed class LauncherUpdateService
 
     public async Task<LauncherUpdateResult> CheckForUpdateAsync(CancellationToken ct = default)
     {
+        LauncherUpdateResult forkRes;
         try
         {
-            return await CheckGitHubApiAsync(ct);
+            forkRes = await CheckGitHubApiAsync(Repo, ct);
         }
-        catch (Exception ex) when (UsesMirror(ex) && !ct.IsCancellationRequested)
+        catch (Exception ex) when (!ct.IsCancellationRequested && (ex is HttpRequestException or TaskCanceledException))
+        {
+            LogProblem("update check (kaliw fork): " + ex.Message);
+            forkRes = NoRelease();
+        }
+
+        // Only releases published on the Kaliw fork carry DownloadUrl and can be installed automatically.
+        if (forkRes.IsUpdateAvailable) return forkRes;
+
+        // Also check the official upstream repository so the player is notified of new official versions
+        // without downloading/overwriting this Kaliw build until the fork is updated.
+        try
+        {
+            var officialRes = await CheckRepoWithMirrorAsync(OfficialRepo, OfficialMirrorLatestReleaseApi, ct);
+            if (officialRes.IsUpdateAvailable)
+            {
+                return new LauncherUpdateResult(
+                    HasRelease: true,
+                    IsUpdateAvailable: true,
+                    LatestVersion: officialRes.LatestVersion,
+                    ReleaseUrl: officialRes.ReleaseUrl,
+                    DownloadUrl: null,
+                    ReleaseNotes: officialRes.ReleaseNotes,
+                    Message: $"Official update available: {officialRes.LatestVersion} (current: v{CurrentVersionString}). Waiting for {Repo} to include Kaliw changes before installing.");
+            }
+            return forkRes with { Message = $"You are up to date (v{CurrentVersionString}) — official & Kaliw fork checked." };
+        }
+        catch (Exception ex) when (!ct.IsCancellationRequested)
+        {
+            LogProblem("update check (official upstream): " + ex.Message);
+            return forkRes;
+        }
+    }
+
+    private static async Task<LauncherUpdateResult> CheckRepoWithMirrorAsync(string repo, string? mirrorApiUrl, CancellationToken ct)
+    {
+        try
+        {
+            return await CheckGitHubApiAsync(repo, ct);
+        }
+        catch (Exception ex) when (mirrorApiUrl != null && UsesMirror(ex) && !ct.IsCancellationRequested)
         {
             // GitHub cannot be reached, or the repository is unavailable for legal reasons (HTTP 451).
-            LogProblem("update check: GitHub is not available (" + ex.Message + "), using the mirror");
-            return await CheckMirrorAsync(ct);
+            LogProblem($"update check ({repo}): GitHub is not available (" + ex.Message + "), using the mirror");
+            return await CheckMirrorAsync(mirrorApiUrl, ct);
         }
     }
 
@@ -136,22 +168,22 @@ public sealed class LauncherUpdateService
         _ => false,
     };
 
-    private static async Task<LauncherUpdateResult> CheckGitHubApiAsync(CancellationToken ct)
+    private static async Task<LauncherUpdateResult> CheckGitHubApiAsync(string repo, CancellationToken ct)
     {
-        using var resp = await Http.GetAsync(LatestReleaseApi, ct);
+        using var resp = await Http.GetAsync($"https://api.github.com/repos/{repo}/releases/latest", ct);
         if (resp.StatusCode == HttpStatusCode.NotFound) return NoRelease();
 
         if (resp.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests)
         {
             var reset = RateLimitResetNote(resp);
-            LogProblem($"update check: the GitHub API answered {(int)resp.StatusCode}{reset}, using the release page instead");
+            LogProblem($"update check ({repo}): the GitHub API answered {(int)resp.StatusCode}{reset}, using the release page instead");
             try
             {
-                return await CheckViaReleasePageAsync(ct);
+                return await CheckViaReleasePageAsync(repo, ct);
             }
             catch (Exception ex) when ((ex is HttpRequestException or TaskCanceledException) && !ct.IsCancellationRequested)
             {
-                LogProblem("update check: the release page fallback failed: " + ex.Message);
+                LogProblem($"update check ({repo}): the release page fallback failed: " + ex.Message);
                 throw new HttpRequestException(
                     $"GitHub's request limit for this network was reached{reset}. Please try again later.", ex, resp.StatusCode);
             }
@@ -166,9 +198,9 @@ public sealed class LauncherUpdateService
     /// The latest release from the mirror (Gitea's API, same JSON shape). Gitea sends no "digest", so the download is
     /// not checked against a SHA-256; the size check still applies.
     /// </summary>
-    private static async Task<LauncherUpdateResult> CheckMirrorAsync(CancellationToken ct)
+    private static async Task<LauncherUpdateResult> CheckMirrorAsync(string mirrorApiUrl, CancellationToken ct)
     {
-        using var resp = await Http.GetAsync(MirrorLatestReleaseApi, ct);
+        using var resp = await Http.GetAsync(mirrorApiUrl, ct);
         if (resp.StatusCode == HttpStatusCode.NotFound) return NoRelease();
         resp.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
@@ -197,10 +229,10 @@ public sealed class LauncherUpdateService
     /// one release.yml uploads (AmericasLauncher-&lt;tag&gt;-win-x64.zip). A HEAD request tells whether it is there
     /// yet and its size, which the download is checked against. The API's SHA-256 digest is not available here.
     /// </summary>
-    private static async Task<LauncherUpdateResult> CheckViaReleasePageAsync(CancellationToken ct)
+    private static async Task<LauncherUpdateResult> CheckViaReleasePageAsync(string repo, CancellationToken ct)
     {
         Uri? page;
-        using (var req = HeadRequest(LatestReleasePage, "text/html"))
+        using (var req = HeadRequest($"https://github.com/{repo}/releases/latest", "text/html"))
         using (var resp = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct))
         {
             if (resp.StatusCode == HttpStatusCode.NotFound) return NoRelease();
@@ -217,7 +249,7 @@ public sealed class LauncherUpdateService
         if (tag.Length == 0) return NoRelease();
 
         var escapedTag = Uri.EscapeDataString(tag);
-        var zipUrl = $"https://github.com/{Repo}/releases/download/{escapedTag}/AmericasLauncher-{escapedTag}-win-x64.zip";
+        var zipUrl = $"https://github.com/{repo}/releases/download/{escapedTag}/AmericasLauncher-{escapedTag}-win-x64.zip";
         string? downloadUrl = null;
         long size = 0;
         using (var req = HeadRequest(zipUrl, "*/*"))

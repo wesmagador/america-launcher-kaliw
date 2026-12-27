@@ -2424,8 +2424,14 @@ public partial class MainWindow : Window
                 {
                     if (string.IsNullOrWhiteSpace(res.DownloadUrl))
                     {
-                        LauncherUpdateStatusText.Text = $"Update {res.LatestVersion} found, but its download is not ready yet.";
-                        LauncherUpdateService.LogProblem($"auto update: {res.LatestVersion} has no zip asset yet");
+                        LauncherUpdateStatusText.Text = !string.IsNullOrWhiteSpace(res.Message)
+                            ? res.Message
+                            : $"Update {res.LatestVersion} found, but its download is not ready yet.";
+                        OpenReleaseButton.Content = "Open Release";
+                        OpenReleaseButton.Visibility = !string.IsNullOrWhiteSpace(res.ReleaseUrl)
+                            ? Visibility.Visible
+                            : Visibility.Collapsed;
+                        LauncherUpdateService.LogProblem($"auto update: {res.LatestVersion} has no installable fork asset yet");
                         return;
                     }
                     if (_launcherUpdating) return;   // Update Now was clicked first
